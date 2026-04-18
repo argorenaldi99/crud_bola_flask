@@ -1,0 +1,29 @@
+<h2>Data Pemain Bola</h2>
+<a href="/tambah">Tambah</a>
+
+<table border="1">
+<tr>
+    <th>Nama</th>
+    <th>Klub</th>
+    <th>Posisi</th>
+    <th>No</th>
+    <th>Foto</th>
+    <th>Aksi</th>
+</tr>
+
+{% for p in pemain %}
+<tr>
+    <td>{{ p.nama }}</td>
+    <td>{{ p.klub }}</td>
+    <td>{{ p.posisi }}</td>
+    <td>{{ p.nomor_punggung }}</td>
+    <td>
+        <img src="{{ url_for('static', filename='upload/' + p.foto) }}" width="80">
+    </td>
+    <td>
+        <a href="/edit/{{ p.id }}">Edit</a>
+        <a href="/hapus/{{ p.id }}">Hapus</a>
+    </td>
+</tr>
+{% endfor %}
+</table>

@@ -1,0 +1,23 @@
+<h2>Edit Pemain</h2>
+
+<form method="POST" enctype="multipart/form-data">
+    Nama: <input type="text" name="nama" value="{{ p.nama }}"><br>
+    Klub: <input type="text" name="klub" value="{{ p.klub }}"><br>
+
+    Posisi:
+    <select name="posisi">
+        <option value="GK">GK</option>
+        <option value="DF">DF</option>
+        <option value="MF">MF</option>
+        <option value="FW">FW</option>
+    </select><br>
+
+    Nomor: <input type="number" name="nomor_punggung" value="{{ p.nomor_punggung }}"><br>
+
+    Foto lama:<br>
+    <img src="{{ url_for('static', filename='upload/' + p.foto) }}" width="80"><br>
+
+    Ganti foto: <input type="file" name="foto"><br>
+
+    <button type="submit">Update</button>
+</form>
